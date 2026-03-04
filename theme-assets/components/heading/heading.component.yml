@@ -1,0 +1,75 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/10.3.x/core/assets/schemas/v1/metadata.schema.json
+name: AHS heading
+status: stable
+description: "A heading component with options to add lede text, a side image, a divider, and the ability to skip TOC indexing."
+group: Content
+
+props:
+  type: object
+  properties:
+    heading_level:
+      type: ['string', 'null']
+      title: Heading level
+      description: HTML heading element for the title. Set to null for no heading tag.
+      default: 'h2'
+      enum:
+        - h1
+        - h2
+        - h3
+        - h4
+        - h5
+        - h6
+        - null
+
+    title:
+      type: string
+      title: "Title"
+      description: "The heading text."
+      default: ""
+
+    lede:
+      type: string
+      title: "Lede"
+      description: "Supporting text displayed below the title."
+      default: ""
+
+    divider:
+      type: boolean
+      title: "Divider"
+      description: "Adds a divider line below the title."
+      default: true
+
+    skip_toc:
+      type: boolean
+      title: "Skip table of contents"
+      description: "When enabled, this heading will be excluded from the table of contents by adding the ignore-toc class."
+      default: false
+
+    margin_top:
+      type: string
+      title: "Margin top"
+      description: "Vertical space above the heading. Values: none, small, medium, large, x_large."
+      default: "none"
+      enum:
+        - none
+        - small
+        - medium
+        - large
+        - x_large
+
+    margin_bottom:
+      type: string
+      title: "Margin bottom"
+      description: "Vertical space below the heading. Values: none, small, medium, large, x_large."
+      default: "none"
+      enum:
+        - none
+        - small
+        - medium
+        - large
+        - x_large
+
+slots:
+  image:
+    title: "Image"
+    description: "Optional image slot. Accepts a rendered Drupal image field or media entity. When empty, the title and lede span the full width."

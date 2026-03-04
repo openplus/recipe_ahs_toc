@@ -1,0 +1,151 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.card_basic.field_heading_level
+    - field.field.paragraph.card_basic_icon.field_heading_level
+    - field.field.paragraph.card_contact.field_heading_level
+    - field.field.paragraph.card_feature.field_heading_level
+    - field.field.paragraph.heading.field_divider
+    - field.field.paragraph.heading.field_heading_level
+    - field.field.paragraph.heading.field_image
+    - field.field.paragraph.heading.field_lede
+    - field.field.paragraph.heading.field_margin_bottom
+    - field.field.paragraph.heading.field_margin_top
+    - field.field.paragraph.heading.field_skip_toc
+    - field.field.paragraph.heading.field_title
+    - field.field.paragraph.hero_page_title.field_lede
+    - field.field.paragraph.hero_page_title.field_title
+    - field.field.paragraph.toc.field_title
+    - paragraphs.paragraphs_type.heading
+  module:
+    - layout_builder
+    - options
+    - ui_patterns
+    - ui_patterns_layouts
+  theme:
+    - ahs_ext_theme
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: 'ui_patterns:ahs_ext_theme:heading'
+        layout_settings:
+          label: Heading
+          context_mapping:
+            entity: layout_builder.entity
+          ui_patterns:
+            component_id: 'ahs_ext_theme:heading'
+            variant_id: null
+            props:
+              attributes:
+                source_id: attributes
+                source:
+                  value: ''
+              heading_level:
+                source_id: entity_field
+                source:
+                  derivable_context: 'field:paragraph:heading:field_heading_level'
+                  'field:paragraph:heading:field_heading_level':
+                    value:
+                      source_id: 'field_property:paragraph:field_heading_level:value'
+              title:
+                source_id: entity_field
+                source:
+                  derivable_context: 'field:paragraph:heading:field_title'
+                  'field:paragraph:heading:field_title':
+                    value:
+                      source_id: 'field_property:paragraph:field_title:value'
+              lede:
+                source_id: entity_field
+                source:
+                  derivable_context: 'field:paragraph:heading:field_lede'
+                  'field:paragraph:heading:field_lede':
+                    value:
+                      source_id: 'field_property:paragraph:field_lede:value'
+              divider:
+                source_id: entity_field
+                source:
+                  derivable_context: 'field:paragraph:heading:field_divider'
+                  'field:paragraph:heading:field_divider':
+                    value:
+                      source_id: 'field_property:paragraph:field_divider:value'
+              skip_toc:
+                source_id: entity_field
+                source:
+                  derivable_context: 'field:paragraph:heading:field_skip_toc'
+                  'field:paragraph:heading:field_skip_toc':
+                    value:
+                      source_id: 'field_property:paragraph:field_skip_toc:value'
+              margin_top:
+                source_id: entity_field
+                source:
+                  derivable_context: 'field:paragraph:heading:field_margin_top'
+                  'field:paragraph:heading:field_margin_top':
+                    value:
+                      source_id: 'field_property:paragraph:field_margin_top:value'
+              margin_bottom:
+                source_id: select
+                source:
+                  value: none
+            slots: {  }
+            third_party_settings: ''
+            node_id: ''
+        components:
+          36788a26-32f0-4991-b73b-05a7ef3a5645:
+            uuid: 36788a26-32f0-4991-b73b-05a7ef3a5645
+            region: image
+            configuration:
+              id: 'field_block:paragraph:heading:field_image'
+              label: Image
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_entity_view
+                label: hidden
+                settings:
+                  view_mode: ahs_square
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+id: paragraph.heading.default
+targetEntityType: paragraph
+bundle: heading
+mode: default
+content:
+  field_margin_bottom:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: image
+  field_margin_top:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: image
+  field_skip_toc:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 2
+    region: image
+hidden:
+  field_divider: true
+  field_heading_level: true
+  field_image: true
+  field_lede: true
+  field_title: true

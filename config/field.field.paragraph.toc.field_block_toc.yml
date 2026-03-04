@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_block_toc
+    - paragraphs.paragraphs_type.toc
+  module:
+    - block_field
+id: paragraph.toc.field_block_toc
+field_name: field_block_toc
+entity_type: paragraph
+bundle: toc
+label: 'Table of contents block'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    plugin_id: tocbot_block
+    settings:
+      provider: tocbot
+      label: 'Table of contents block'
+      label_display: ''
+default_value_callback: ''
+settings:
+  selection: blocks
+  selection_settings:
+    plugin_ids:
+      tocbot_block: tocbot_block
+field_type: block_field

@@ -1,0 +1,84 @@
+/* ===================================
+   Table of contents (TOC paragraph)
+   =============================== === */
+
+/* --- TOC heading label ------------- */
+.ahs-toc-heading {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Remove Bootstrap container/row/col padding so label aligns with TOC links */
+.ahs-toc-heading .container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.ahs-toc-heading .row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.ahs-toc-heading [class^="col"] {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.ahs-toc-heading .ahs-heading__heading {
+  text-transform: uppercase;
+  font-size: var(--ahs-font-size-sm);
+  font-weight: var(--ahs-font-weight-bold);
+  color: var(--ahs-text-default);
+  margin-bottom: 0.25rem;
+}
+
+/* Font Awesome "list" icon before the label */
+.ahs-toc-heading .ahs-heading__heading::before {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  content: "\f03a";
+  margin-right: 0.5rem;
+}
+
+/* --- Tocbot link list ---------------------------------------------------- */
+.js-toc-block .toc-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.js-toc-block .toc-list-item {
+  display: flex;
+  align-items: center;
+}
+
+/* Pipe separator between items */
+.js-toc-block .toc-list-item + .toc-list-item::before {
+  content: "|";
+  padding: 0 0.75rem;
+  color: var(--ahs-bdr-default);
+}
+
+/* Link styling */
+.js-toc-block .toc-list-item a {
+  color: var(--ahs-text-link);
+  text-decoration: none;
+  font-weight: var(--ahs-font-weight-medium);
+  font-size: var(--ahs-font-size-sm);
+  text-decoration: underline;
+}
+
+.js-toc-block .toc-list-item a:hover {
+  color: var(--ahs-text-link-hover);
+  text-decoration: none;
+}
+
+/* -toc container - */
+.ahs-ext-toc {
+  padding: 1rem 0;
+  border-top: 1px solid var(--ahs-bdr-subtle);
+  border-bottom: 1px solid var(--ahs-bdr-subtle);
+}

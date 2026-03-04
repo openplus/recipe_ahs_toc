@@ -1,0 +1,74 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.heading.field_title
+    - field.field.paragraph.hero_page_title.field_title
+    - field.field.paragraph.toc.field_block_toc
+    - field.field.paragraph.toc.field_title
+    - paragraphs.paragraphs_type.toc
+  module:
+    - block_field
+    - ui_patterns
+    - ui_patterns_field_formatters
+  theme:
+    - ahs
+id: paragraph.toc.default
+targetEntityType: paragraph
+bundle: toc
+mode: default
+content:
+  field_block_toc:
+    type: block_field
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_title:
+    type: ui_patterns_component_per_item
+    label: hidden
+    settings:
+      ui_patterns:
+        component_id: 'ahs:heading'
+        variant_id: null
+        props:
+          attributes:
+            source_id: attributes
+            source:
+              value: 'class="ahs-toc-heading"'
+          heading_level:
+            source_id: select
+            source:
+              value: ''
+          title:
+            source_id: entity_field
+            source:
+              derivable_context: 'field:paragraph:toc:field_title'
+              'field:paragraph:toc:field_title':
+                value:
+                  source_id: 'field_property:paragraph:field_title:value'
+          lede:
+            source_id: textfield
+            source:
+              value: ''
+          divider:
+            source_id: checkbox
+            source:
+              value: false
+          margin_top:
+            source_id: select
+            source:
+              value: none
+          margin_bottom:
+            source_id: select
+            source:
+              value: medium
+        slots:
+          image: {  }
+        third_party_settings: ''
+        node_id: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

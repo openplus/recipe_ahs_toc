@@ -1,0 +1,79 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.ahs_full
+    - core.entity_view_mode.media.ahs_landscape
+    - core.entity_view_mode.media.ahs_medium
+    - core.entity_view_mode.media.ahs_portrait
+    - core.entity_view_mode.media.ahs_small
+    - core.entity_view_mode.media.ahs_square
+    - core.entity_view_mode.media.ahs_thumbnail
+  module:
+    - editor
+    - media
+name: 'Full HTML'
+format: full_html
+weight: -10
+filters:
+  editor_file_reference:
+    id: editor_file_reference
+    provider: editor
+    status: true
+    weight: 11
+    settings: {  }
+  entity_links:
+    id: entity_links
+    provider: filter
+    status: true
+    weight: 0
+    settings: {  }
+  filter_align:
+    id: filter_align
+    provider: filter
+    status: true
+    weight: 8
+    settings: {  }
+  filter_caption:
+    id: filter_caption
+    provider: filter
+    status: true
+    weight: 9
+    settings: {  }
+  filter_html:
+    id: filter_html
+    provider: filter
+    status: false
+    weight: -10
+    settings:
+      allowed_html: '<h2 class="ignore-toc">'
+      filter_html_help: true
+      filter_html_nofollow: false
+  filter_htmlcorrector:
+    id: filter_htmlcorrector
+    provider: filter
+    status: true
+    weight: 10
+    settings: {  }
+  filter_image_lazy_load:
+    id: filter_image_lazy_load
+    provider: filter
+    status: true
+    weight: 15
+    settings: {  }
+  media_embed:
+    id: media_embed
+    provider: media
+    status: true
+    weight: 100
+    settings:
+      default_view_mode: ahs_medium
+      allowed_view_modes:
+        ahs_full: ahs_full
+        ahs_landscape: ahs_landscape
+        ahs_medium: ahs_medium
+        ahs_portrait: ahs_portrait
+        ahs_small: ahs_small
+        ahs_square: ahs_square
+        ahs_thumbnail: ahs_thumbnail
+      allowed_media_types: {  }

@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_skip_toc
+    - paragraphs.paragraphs_type.heading
+id: paragraph.heading.field_skip_toc
+field_name: field_skip_toc
+entity_type: paragraph
+bundle: heading
+label: 'Skip table of contents'
+description: 'When checked, this heading will be ignored by that table of contents. This only has an effect if a table of contents block is on the same page.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean
