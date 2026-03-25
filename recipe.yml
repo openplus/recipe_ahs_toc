@@ -1,9 +1,8 @@
 name: 'AHS Table of Contents'
 description: >-
   Adds in-page navigation using the tocbot module. Creates a TOC paragraph type
-  with heading and block fields, an extended heading SDC with skip_toc support,
-  and themed TOC output matching the Recovery Alberta design. Also adds a
-  CKEditor 5 "Skip TOC" style for headings in the full_html editor.
+  with heading and block fields. Also adds a CKEditor 5 "Skip TOC" style for
+  headings in the full_html editor.
 type: 'Content architecture'
 
 recipes:
